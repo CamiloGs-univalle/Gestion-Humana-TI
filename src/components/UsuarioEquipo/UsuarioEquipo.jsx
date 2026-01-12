@@ -22,6 +22,9 @@ export default function UsuarioEquipo() {
   const DESTINATARIOS_CORREO = [
     "aprendiz.ti1@proservis.com.co",
     "auxiliar.ti@proservis.com.co",
+    "director.gh@proservis.com.co ",
+    "auxiliar.gh2@proservis.com.co ",
+    "auxiliar.gh@proservis.com.co ",
 
   ];
 
