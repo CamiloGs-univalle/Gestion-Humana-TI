@@ -30,7 +30,7 @@ export default function Home({ user }) {
   const menuRef = useRef(null);
 
   // --- NUEVO (Usuario autorizado para ver los 4 módulos) ---
-  const superAdmin = ["auxiliar.gh2@proservis.com.co", "auxiliar.gh@proservis.com.co" ,"gsc777980@gmail.com", "jhojan.garcia@correounivalle.edu.co", "director.gh@proservis.com.co"];
+  const superAdmin = ["auxiliar.gh2@proservis.com.co", "auxiliar.gh@proservis.com.co" ,"gsc777980@gmail.com", "jhojan.garcia@correounivalle.edu.co", "director.gh@proservis.com.co", "coordinador.desarrollo@proservis.com.co"] ;
 
 
   // Efecto para manejar cambios en el usuario
