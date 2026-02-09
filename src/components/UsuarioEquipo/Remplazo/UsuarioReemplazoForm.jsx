@@ -59,7 +59,7 @@ export default function UsuarioReemplazoForm({ formData, onChange, onUsuarioSele
             }}
           />
         </div>
-
+        
         <div className="campo">
           <label htmlFor="correo">Correo</label>
           <input
@@ -67,9 +67,13 @@ export default function UsuarioReemplazoForm({ formData, onChange, onUsuarioSele
             id="correo"
             name="correo"
             value={formData.correo}
-            onChange={onChange}
+            onChange={(e) => {
+              e.target.value = e.target.value.toUpperCase();
+              onChange(e);
+            }}
           />
         </div>
+
 
         {logoEmpresa && (
           <div className="campo logo-empresa">

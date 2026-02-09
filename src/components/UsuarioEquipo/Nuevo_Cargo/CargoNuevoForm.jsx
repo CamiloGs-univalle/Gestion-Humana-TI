@@ -32,7 +32,11 @@ export default function CargoNuevoForm({
       const datosUsuario = {
         nombre: formData.nombre?.trim().toUpperCase() || "",
         cedula: formData.cedula?.trim() || "",
-        correo: formData.correo?.trim().toLowerCase() || "",
+        // 🔥 USAR EL NUEVO SI EXISTE
+        correo:
+          formData.nuevoCorreo?.trim().toLowerCase() ||
+          formData.correo?.trim().toLowerCase() ||
+          "",
         cargo: formData.cargo?.trim().toUpperCase() || "",
         empresa: formData.empresa?.trim().toUpperCase() || "",
         ciudad: formData.ciudad?.trim().toUpperCase() || "",
@@ -208,11 +212,13 @@ export default function CargoNuevoForm({
             id="nuevoCorreo"
             name="nuevoCorreo"
             value={formData.nuevoCorreo}
-            onChange={onChange}
-            required
-            placeholder="Ej: usuario@empresa.com"
+            onChange={(e) => {
+              e.target.value = e.target.value.toUpperCase();
+              onChange(e);
+            }}
           />
         </div>
+
 
         {logoEmpresa && (
           <div className="campo logo-empresa">

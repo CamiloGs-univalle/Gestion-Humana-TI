@@ -16,10 +16,9 @@ export function formatDateToSpanishUpper(dateISO) {
     "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE",
   ];
 
-  const d = new Date(dateISO); // Creamos un objeto Date con la fecha
-  const day = String(d.getDate()).padStart(2, "0"); // Obtenemos día con dos dígitos
-  const month = meses[d.getMonth()]; // Obtenemos el nombre del mes
-  const year = d.getFullYear(); // Obtenemos el año
+  const [year, month, day] = dateISO.split("-");
+const d = new Date(year, month - 1, day);
+
 
   return `${day} ${month} ${year}`; // Retornamos la fecha formateada
 }
