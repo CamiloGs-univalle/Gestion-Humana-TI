@@ -1,0 +1,41 @@
+/* ============================================================================
+   📄 tablas.css
+   📍 src/components/presupuesto_User/styles/tablas.css
+============================================================================ */
+
+.presupuesto-tabla{
+  width: 100%; border-collapse: collapse; font-size: 13px;
+  background: var(--presupuesto-panel); border: 1px solid var(--presupuesto-line); border-radius: 8px;
+  color: var(--presupuesto-text);
+}
+.presupuesto-tabla th{
+  text-align: left; color: var(--presupuesto-muted); font-size: 11px; text-transform: uppercase;
+  letter-spacing: .03em; padding: 10px 12px; border-bottom: 1px solid var(--presupuesto-line);
+}
+.presupuesto-tabla td{ padding: 10px 12px; border-bottom: 1px solid var(--presupuesto-line); }
+.presupuesto-tabla tbody tr{ cursor: pointer; transition: background .1s; }
+.presupuesto-tabla tbody tr:hover{ background: var(--presupuesto-panel-alt); }
+.presupuesto-tabla tbody tr.seleccionada{ background: var(--presupuesto-color-dim); }
+.presupuesto-tabla tbody tr:last-child td{ border-bottom: none; }
+.presupuesto-tabla td.detalle{ color: var(--presupuesto-muted); font-size: 12px; }
+
+/* fila descartada en la revisión de importación */
+.presupuesto-tabla tr.descartada{ opacity: .4; }
+
+/* ---- chips de evento con color semántico (igual criterio que el mock) ---- */
+.presupuesto-chip{
+  font-family: "SF Mono","Consolas",monospace; font-size: 10.5px; padding: 2px 9px;
+  border-radius: 20px; border: 1px solid currentColor; white-space: nowrap;
+  display: inline-block; margin: 1px 4px 1px 0;
+}
+.presupuesto-chip.money{ color: var(--presupuesto-color); }
+.presupuesto-chip.blue{ color: var(--presupuesto-blue); }
+.presupuesto-chip.amber{ color: var(--presupuesto-amber); }
+.presupuesto-chip.red{ color: var(--presupuesto-red); }
+.presupuesto-chip.gray{ color: var(--presupuesto-muted); }
+
+/* serial de plaza, estilo mock */
+.presupuesto-serial{
+  font-family: "SF Mono","Consolas",monospace; font-size: 11px; color: var(--presupuesto-blue);
+  background: var(--presupuesto-blue-dim); padding: 2px 7px; border-radius: 4px;
+}

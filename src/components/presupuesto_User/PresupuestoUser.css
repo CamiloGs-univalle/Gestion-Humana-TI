@@ -1,0 +1,10 @@
+/* ============================================================================
+   📄 PresupuestoUser.css
+   📍 src/components/presupuesto_User/PresupuestoUser.css
+   ----------------------------------------------------------------------------
+   Este archivo queda intencionalmente casi vacío — todo el diseño del
+   contenedor (tema oscuro, colores por empresa, tipografía) vive en
+   styles/presupuesto.css para que sea una sola fuente de verdad. Se
+   mantiene el archivo por convención (mismo patrón que UsuariosActivos.css)
+   y por si se necesita un ajuste puntual que no aplique al resto del módulo.
+============================================================================ */

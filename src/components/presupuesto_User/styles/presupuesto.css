@@ -1,0 +1,168 @@
+/* ============================================================================
+   📄 presupuesto.css
+   📍 src/components/presupuesto_User/styles/presupuesto.css
+   ----------------------------------------------------------------------------
+   Tema oscuro, igual en espíritu al mock validado con la directora — pero
+   con las variables de color atadas a la empresa activa (empresasConfig.js
+   llama aplicarTemaEmpresa() cada vez que se cambia de empresa arriba).
+============================================================================ */
+
+/* Valor de respaldo antes de que aplicarTemaEmpresa() corra (mismo elemento
+   <html>, así que la actualización de empresasConfig.js siempre gana sin
+   pelear con la especificidad de esta hoja de estilos). */
+:root{
+  --presupuesto-color: #0F8034;
+  --presupuesto-color-dim: rgba(15,128,52,.16);
+}
+
+.presupuesto-modulo{
+  --presupuesto-bg: #0F1417;
+  --presupuesto-panel: #171E22;
+  --presupuesto-panel-alt: #1D262B;
+  --presupuesto-line: #2B3439;
+  --presupuesto-text: #E7EDF0;
+  --presupuesto-muted: #7E939E;
+  --presupuesto-amber: #E8A23D;
+  --presupuesto-amber-dim: rgba(232,162,61,.14);
+  --presupuesto-red: #DD5C53;
+  --presupuesto-red-dim: rgba(221,92,83,.14);
+  --presupuesto-blue: #5B9BE8;
+  --presupuesto-blue-dim: rgba(91,155,232,.14);
+  /* --presupuesto-color y --presupuesto-color-dim NO se fijan aquí a propósito:
+     los pone empresasConfig.js -> aplicarTemaEmpresa() en <html>, y si los
+     redeclaráramos en esta misma clase, ganarían estos por especificidad y el
+     color de la empresa activa nunca se vería. */
+
+  background: var(--presupuesto-bg);
+  color: var(--presupuesto-text);
+  border-radius: 14px;
+  padding: 24px clamp(16px, 3vw, 32px) 40px;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.presupuesto-modulo .num,
+.presupuesto-modulo table,
+.presupuesto-modulo input,
+.presupuesto-modulo select {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- encabezado del módulo ---- */
+.presupuesto-encabezado{
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap; margin-bottom: 6px;
+}
+.presupuesto-eyebrow{
+  font-family: "SF Mono","Consolas",monospace; font-size: 11px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--presupuesto-color); margin: 0 0 6px;
+}
+.presupuesto-titulo{ font-size: 20px; font-weight: 700; margin: 0; color: var(--presupuesto-text); }
+.presupuesto-refrescar{
+  background: none; border: 1px solid var(--presupuesto-line); color: var(--presupuesto-muted);
+  border-radius: 6px; padding: 7px 12px; font-size: 12px; cursor: pointer;
+}
+.presupuesto-refrescar:hover{ color: var(--presupuesto-text); border-color: var(--presupuesto-color); }
+
+/* ---- selector de empresa ---- */
+.presupuesto-selector-empresa{ display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 18px; }
+.presupuesto-pill-empresa{
+  display: flex; align-items: center; gap: 7px;
+  background: var(--presupuesto-panel-alt); border: 1.5px solid var(--presupuesto-line);
+  color: var(--presupuesto-muted); font-size: 12.5px; font-weight: 600;
+  padding: 8px 14px; border-radius: 20px; cursor: pointer; font-family: inherit;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.presupuesto-pill-empresa .dot{ width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.presupuesto-pill-empresa.activa{
+  color: var(--presupuesto-text); border-color: var(--pill-color, var(--presupuesto-color));
+  background: var(--presupuesto-panel);
+}
+.presupuesto-pill-empresa:hover{ color: var(--presupuesto-text); }
+
+/* ---- pestañas ---- */
+.presupuesto-tabs{
+  display: flex; gap: 2px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--presupuesto-line); margin-bottom: 22px;
+}
+.presupuesto-tabs button{
+  background: none; border: none; color: var(--presupuesto-muted); font-size: 13px;
+  padding: 11px 14px; cursor: pointer; border-bottom: 2px solid transparent;
+  font-family: inherit; white-space: nowrap; transition: color .15s;
+}
+.presupuesto-tabs button.activa{ color: var(--presupuesto-text); border-bottom-color: var(--presupuesto-color); font-weight: 600; }
+.presupuesto-tabs button:hover{ color: var(--presupuesto-text); }
+
+/* ---- encabezado de cada vista ---- */
+.presupuesto-vista-header{ margin-bottom: 18px; }
+.presupuesto-vista-header h2{ font-size: 18px; margin: 0 0 4px; font-weight: 700; }
+.presupuesto-vista-header p{ color: var(--presupuesto-muted); font-size: 12.5px; margin: 0; }
+
+.presupuesto-vista-pendiente{
+  padding: 34px 20px; text-align: center; color: var(--presupuesto-muted);
+  border: 1px dashed var(--presupuesto-line); border-radius: 8px; font-size: 13px;
+}
+
+/* ---- toolbar / filtros ---- */
+.presupuesto-toolbar{ display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.presupuesto-toolbar input,
+.presupuesto-toolbar select{
+  background: var(--presupuesto-panel-alt); border: 1px solid var(--presupuesto-line);
+  color: var(--presupuesto-text); padding: 9px 12px; border-radius: 6px; font-size: 13px; font-family: inherit;
+}
+.presupuesto-toolbar input:focus,
+.presupuesto-toolbar select:focus{ outline: 1px solid var(--presupuesto-color); }
+.presupuesto-toolbar label{ display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--presupuesto-muted); }
+
+/* ---- botones ---- */
+.presupuesto-btn-primario{
+  background: var(--presupuesto-color); color: #fff; border: none; border-radius: 6px;
+  padding: 9px 16px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
+  transition: filter .15s;
+}
+.presupuesto-btn-primario:hover{ filter: brightness(1.12); }
+.presupuesto-btn-primario:disabled{ opacity: .5; cursor: not-allowed; }
+.presupuesto-btn-ghost{
+  background: none; border: 1px solid var(--presupuesto-line); color: var(--presupuesto-text);
+  border-radius: 6px; padding: 9px 16px; font-size: 13px; cursor: pointer; font-family: inherit;
+}
+.presupuesto-btn-ghost:hover{ border-color: var(--presupuesto-color); }
+
+/* ---- import / dropzone ---- */
+.presupuesto-import-intro{ color: var(--presupuesto-muted); font-size: 13px; margin-bottom: 16px; }
+.presupuesto-dropzone{
+  border: 2px dashed var(--presupuesto-line); border-radius: 10px; padding: 44px 20px;
+  text-align: center; color: var(--presupuesto-muted); cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.presupuesto-dropzone:hover, .presupuesto-dropzone.arrastrando{
+  border-color: var(--presupuesto-color); background: var(--presupuesto-color-dim); color: var(--presupuesto-text);
+}
+.presupuesto-resumen-importacion{ display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.presupuesto-chip-resumen{
+  font-family: "SF Mono","Consolas",monospace; font-size: 11px; padding: 3px 10px;
+  border-radius: 20px; border: 1.5px solid var(--presupuesto-line); color: var(--presupuesto-text);
+  white-space: nowrap; background: var(--presupuesto-panel-alt);
+}
+.presupuesto-aviso-no-encontrados{
+  background: var(--presupuesto-red-dim); border: 1px solid var(--presupuesto-red);
+  border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; font-size: 13px; color: var(--presupuesto-text);
+}
+.presupuesto-aviso-no-encontrados ul{ margin: 8px 0 0; padding-left: 18px; color: var(--presupuesto-muted); }
+.presupuesto-acciones-importacion{ margin-top: 16px; display: flex; justify-content: flex-end; }
+.presupuesto-acciones-importacion button{
+  background: var(--presupuesto-color); color: #fff; border: none; border-radius: 6px;
+  padding: 10px 18px; font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.presupuesto-acciones-importacion button:disabled{ opacity: .5; cursor: not-allowed; }
+.presupuesto-resultado-importacion{
+  background: var(--presupuesto-color-dim); border: 1px solid var(--presupuesto-color);
+  border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 13px;
+}
+
+@media print{
+  .presupuesto-selector-empresa, .presupuesto-tabs, .presupuesto-toolbar{ display: none; }
+}

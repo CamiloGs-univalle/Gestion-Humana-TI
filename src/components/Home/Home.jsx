@@ -9,6 +9,7 @@ import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../../models/firebase/firebase";
 import UsuariosActivos from '../UsuariosActivos/UsuariosActivos';
 import InventarioEquipos from '../Inventario_User_Equipo/pages/InventarioEquipos';
+import PresupuestoUser from '../presupuesto_User/PresupuestoUser'; // 🆕 Módulo de Presupuesto
 
 
 
@@ -29,8 +30,10 @@ export default function Home({ user }) {
   const [avatarLoadError, setAvatarLoadError] = useState(false);
   const menuRef = useRef(null);
 
-  // --- NUEVO (Usuario autorizado para ver los 4 módulos) ---
-  const superAdmin = ["auxiliar.gh2@proservis.com.co", "auxiliar.gh@proservis.com.co" ,"gsc777980@gmail.com", "jhojan.garcia@correounivalle.edu.co", "director.gh@proservis.com.co", "coordinador.desarrollo@proservis.com.co"] ;
+  // --- Usuario autorizado para ver los 4 módulos ---
+  // 🆕 Este array ya existía reservado para el 4to módulo (Presupuesto).
+  //    Ahora sí se usa: gatea el botón de "Presupuesto" más abajo.
+  const superAdmin = ["gestionhumana@siamoservicios.com", "auxiliar.gh2@proservis.com.co", "auxiliar.gh@proservis.com.co" ,"gsc777980@gmail.com", "jhojan.garcia@correounivalle.edu.co", "director.gh@proservis.com.co", "coordinador.desarrollo@proservis.com.co"] ;
 
 
   // Efecto para manejar cambios en el usuario
@@ -124,6 +127,8 @@ export default function Home({ user }) {
         return <UsuariosActivos />;
       case 'inventario-equipos':
         return <InventarioEquipos user={user} />;
+      case 'presupuesto-user': // 🆕
+        return <PresupuestoUser user={user} />;
 
       default:
         return <div className="empty-view">Seleccione una opción del menú</div>;
@@ -269,6 +274,27 @@ export default function Home({ user }) {
                   />
             
             </button>
+
+            {/* 💰 MÓDULO 4: PRESUPUESTO — solo lo ve superAdmin (Gestión Humana / dirección) */}
+            {superAdmin.includes(user?.email) && (
+              <button
+                onClick={() => setCurrentView('presupuesto-user')}
+                className={currentView === 'presupuesto-user' ? 'active' : ''}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  width: '100%',
+                }}
+              >
+                Presupuesto de Personal
+                <img
+                  src="/logo/ico_presupuesto_user.png"
+                  alt="Icono Presupuesto"
+                  style={{ width: '35px', height: '35px', marginRight: '5px', verticalAlign: 'middle' }}
+                />
+              </button>
+            )}
 
           </div>
 
