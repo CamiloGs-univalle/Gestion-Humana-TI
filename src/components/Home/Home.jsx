@@ -142,6 +142,7 @@ export default function Home({ user }) {
   "gsc777980@gmail.com",
   "jhojan.garcia@correounivalle.edu.co",
   "gestionhumana@siamoservicios.com",
+  "consulto.gh@proservis.com.co"
 ];
 
   return (
